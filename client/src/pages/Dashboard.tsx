@@ -1,5 +1,6 @@
 
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { MessageCircle } from 'lucide-react';
 import { DashboardCard } from '../components/dashboard/DashBoardCard'
 import { SessionCard } from '../components/dashboard/SessionCard'
 import { CourseCard } from '../components/dashboard/CourseCard'
@@ -26,6 +27,7 @@ interface Course {
 }
 
 const Dashboard = () => {
+   const navigate = useNavigate();
    const [offerSkillOpen, setOfferSkillOpen] = useState(false);
    const [selectedRole, setSelectedRole] = useState<"teacher" | "learner">("teacher");
     
@@ -138,6 +140,13 @@ const Dashboard = () => {
               SkillSwap
             </Link>
             <div className="flex items-center gap-4">
+              <button
+                onClick={() => navigate('/chat')}
+                className="flex items-center gap-2 px-4 py-2 bg-yellow-400/10 border border-yellow-400/30 rounded-lg hover:bg-yellow-400/20 transition-colors text-yellow-400 font-semibold"
+              >
+                <MessageCircle className="w-5 h-5" />
+                Message
+              </button>
               <div className="flex items-center gap-2 px-4 py-2 bg-yellow-400/10 border border-yellow-400/30 rounded-lg">
                 <svg className="w-5 h-5 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1" />
@@ -162,6 +171,14 @@ const Dashboard = () => {
               </p>
             </div>
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <button
+                onClick={() => navigate('/chat')}
+                className="inline-flex items-center justify-center px-5 py-3 bg-yellow-500 text-black font-semibold rounded-lg hover:bg-yellow-400 transition-all"
+              >
+                <MessageCircle className="w-5 h-5 mr-2" />
+                Message
+              </button>
+              
               <Link
                 to="/skills"
                 className="inline-flex items-center justify-center px-5 py-3 border-2 border-yellow-400 text-yellow-400 font-semibold rounded-lg hover:bg-yellow-400 hover:text-black transition-all"
@@ -264,7 +281,7 @@ const Dashboard = () => {
                     rating={course.rating}
                     reviewCount={course.reviewCount}
                     isActive={course.isActive}
-                    onViewDetails={() => console.log(`View details for ${course._id}`)}
+                    onViewDetails={() => navigate(`/course/${course._id}`)}
                     onEdit={() => console.log(`Edit course ${course._id}`)}
                     onDelete={() => console.log(`Delete course ${course._id}`)}
                   />
@@ -304,7 +321,7 @@ const Dashboard = () => {
                     scheduledDate={session.scheduledDate}
                     scheduledTime={session.scheduledTime}
                     onViewDetails={() => console.log(`View details for ${session.id}`)}
-                    onMessage={() => console.log(`Message ${session.partnerName}`)}
+                    onMessage={() => navigate(`/chat/${session.id}`)}
                   />
                 ))
               ) : (

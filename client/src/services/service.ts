@@ -99,3 +99,13 @@ export const getMySessions = async () => {
   });
   return res.data;
 }
+
+
+export const getCourseDetail = async (id: string) => {
+  const res = await axios.get(`${API_URL}/coursedetail/${id}`, {
+    headers: {
+      Authorization: `Bearer ${localStorage.getItem("accessToken")}`
+    }
+  });
+  return res.data;
+}

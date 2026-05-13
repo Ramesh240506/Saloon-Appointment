@@ -3,6 +3,7 @@ import { Request, Response } from "express";
 import { ServiceOffering } from "../models/ServiceOffering.model";
 import { User } from "../models/User.modal";
 import { Booking } from "../models/ServiceBooking.model";
+import mongoose from "mongoose";
 
 export const createBooking = async (req: Request, res: Response) => {
   try {
@@ -115,5 +116,29 @@ export const getMySessions = async (req: Request, res: Response) => {
   } catch (error) {
     console.error("Error fetching sessions:", error);
     res.status(500).json({ message: "Internal server error" });
+  }
+};
+
+export const getCourseDetailWithStudents = async (req: Request, res: Response) => {
+  try {
+    const id = req.params.id as string;
+
+    if (!id || !mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ message: "Invalid offering ID" });
+    }
+
+    const offering = await ServiceOffering.findById(id);
+
+    if (!offering) {
+      return res.status(404).json({ message: "Course not found" });
+    }
+
+    const bookings = await Booking.find({ offeringId: id })
+      .populate("requesterId", "name email");
+
+    return res.status(200).json({ offering, bookings });
+  } catch (error) {
+    console.error("Error fetching course detail:", error);
+    return res.status(500).json({ message: "Internal server error" });
   }
 };

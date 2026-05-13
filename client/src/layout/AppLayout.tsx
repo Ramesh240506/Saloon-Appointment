@@ -6,6 +6,8 @@ import Skills from "../pages/Skills";
 import Dashboard from "../pages/Dashboard";
 import { OfferSkills } from "../components/dashboard/OfferSkills";
 import SkillDetail from "../pages/SkillDetail";
+import CourseDetail from "../pages/CourseDetail";
+import Chat from "../pages/Chat";
 
 const AppLayout = () => {
   const location = useLocation();
@@ -25,6 +27,9 @@ const AppLayout = () => {
           element={<OfferSkills open={true} onOpenChange={() => {}} />}
         />
         <Route path="/skilldetail/:id" element={<SkillDetail />} />
+        <Route path="/course/:courseId" element={<CourseDetail />} />
+        <Route path="/chat" element={<Chat />} />
+        <Route path="/chat/:studentId" element={<Chat />} />
       </Routes>
     </>
   );
